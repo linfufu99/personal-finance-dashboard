@@ -1,0 +1,9 @@
+{
+  "name": "资产与消费",
+  "short_name": "资产消费",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe7",
+  "theme_color": "#17352d",
+  "lang": "zh-CN"
+}
