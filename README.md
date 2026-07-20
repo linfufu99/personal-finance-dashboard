@@ -2,6 +2,16 @@
 
 一个只供本人使用、移动端优先的个人资产与消费记录网站。它强调低负担记录：可以只填当日实际总花费，也可以记录几笔重要流水，并通过预算、资产快照、趋势和可选的 DeepSeek 复盘理解自己的消费。
 
+## 项目状态与入口
+
+- 当前版本：`0.1.0`，核心 V1 已完成并部署。
+- 线上地址：<https://personal-finance-dashboard.linfufu99.workers.dev>
+- 线上访问：已由 Cloudflare Access 保护；未获授权的人不能进入，也不能读取 API 数据。
+- 源码许可：MIT。获得仓库访问权的人可以下载、修改和部署自己的独立副本。
+- 线上站点和源码仓库是两件事：下载源码不会获得现有 D1 数据、Access 权限或 secret。
+
+第一次使用请读 [用户使用指南](docs/USER_GUIDE.md)。希望部署自己的副本请读 [独立部署指南](docs/SELF_HOSTING.md)。后续交给 Codex 或其他开发者维护请读 [维护指南](docs/MAINTENANCE.md)。
+
 ## 当前功能
 
 - “记录、趋势、资产、复盘、设置”五个页面；手机固定底栏，桌面侧栏。
@@ -42,6 +52,8 @@ npm run dev
 2. 把 `DEEPSEEK_KEY_ENCRYPTION_SECRET` 换成至少 32 个字符的随机值。
 3. 在设置页输入自己的 DeepSeek API Key；不要把 Key 写进源码或聊天记录。
 
+`wrangler.jsonc` 是可提交的本地开发模板，只含占位 D1 ID且默认不要求 Access。真实部署配置应从 `wrangler.production.example.jsonc` 复制为被 Git 忽略的 `wrangler.production.jsonc`。
+
 ## 常用命令
 
 | 命令 | 用途 |
@@ -53,6 +65,20 @@ npm run dev
 | `npm run db:migrate:local` | 应用本地 D1 迁移 |
 | `npm run db:migrate:remote` | 应用远程迁移，仅部署前使用 |
 | `npm run deploy` | 构建并部署，必须得到明确确认后使用 |
+
+## 下载和修改
+
+有仓库访问权的用户可以使用 GitHub 的 **Code → Download ZIP**，或者：
+
+```bash
+git clone https://github.com/linfufu99/personal-finance-dashboard.git
+cd personal-finance-dashboard
+npm install
+npm run db:migrate:local
+npm run dev
+```
+
+建议从新分支修改并通过 Pull Request 合并；不要直接把真实 D1 ID、API Key、财务导出文件或 `.dev.vars` 提交到 GitHub。贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 统计口径
 
@@ -85,3 +111,13 @@ npm run dev
 - 可选的新自定义域名
 
 当前 `wrangler.jsonc` 只包含 D1 ID 占位符，项目不会自动部署。详细结构见 [PROJECT_GUIDE.md](PROJECT_GUIDE.md)。
+
+## 文档索引
+
+- [用户使用指南](docs/USER_GUIDE.md)
+- [独立部署指南](docs/SELF_HOSTING.md)
+- [维护与 AI 接手指南](docs/MAINTENANCE.md)
+- [项目内部结构](PROJECT_GUIDE.md)
+- [贡献说明](CONTRIBUTING.md)
+- [安全策略](SECURITY.md)
+- [版本记录](CHANGELOG.md)

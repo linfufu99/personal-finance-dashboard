@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build",
     "db:migrate:local": "wrangler d1 migrations apply personal-finance-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply personal-finance-db --remote",
-    "deploy": "npm run build && wrangler deploy"
+    "db:migrate:remote": "wrangler d1 migrations apply personal-finance-db --remote --config wrangler.production.jsonc",
+    "deploy": "npm run build && wrangler deploy --config wrangler.production.jsonc"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.7.2",

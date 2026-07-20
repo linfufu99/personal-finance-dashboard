@@ -3,6 +3,7 @@ dist/
 .wrangler/
 .dev.vars
 .env
+wrangler.production.jsonc
 *.sqlite
 *.sqlite3
 test-results/
