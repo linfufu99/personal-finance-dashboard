@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-finance-dashboard",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-06-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "personal-finance-db",
+      "database_id": "REPLACE_WITH_YOUR_NEW_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SINGLE_USER_ID": "owner",
+    "REQUIRE_ACCESS": "false",
+    "DEEPSEEK_MODEL": "deepseek-chat"
+  }
+}
